@@ -33,7 +33,9 @@ Using the daughter organizations array we'll get their id values(using elequent)
  
      $organizationsWithIds = Organization::whereIn('name', $daughterOrganizations)->get();
      for ($i = 0; $i < count($organizationsWithIds); $i++) {
-            $parentIdwithDaughterIdArray[] = ['parent_id' => $parentOrganizationId, 'daughter_id' => $organizationsWithIds[$i]['id']];
+            $parentIdwithDaughterIdArray[] = [
+                'parent_id' => $parentOrganizationId, 'daughter_id' => $organizationsWithIds[$i]['id']
+            ];
         }
 Once daughter organizations and their relationships have been inserted into the database, those organizations may also have their own daughter organizations meaning we'll have to repeat the same process over again until all organizations and their respective relationships are accounted for.
 
