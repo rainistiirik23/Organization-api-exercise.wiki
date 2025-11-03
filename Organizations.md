@@ -24,7 +24,9 @@ Another reason why this is in another method is because it needs to call itself.
                 }
             }
 
-Organizations daughter and parent organizatins will be retrieved through the defined relationships within the organization model
+# Retrieve organization's related organizations
+
+Organizations daughter and parent organizations will be retrieved through the defined relationships within the organization model
 
     public function parents(): BelongsToMany
         {
