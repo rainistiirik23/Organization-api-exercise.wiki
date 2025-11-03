@@ -43,3 +43,31 @@ Having all the id values will more easily make it easier to order all the organi
 
      $organizationsWithUnknownRelationTypes = Organization::whereIn('id', $parentDaughterSisterIds)->select('id', 'name')->orderBy('name')->paginate(100)->all();
 
+    foreach ($organizationsWithUnknownRelationTypes as $organizationWithUnknownRelationType) {
+
+            foreach ($daughterOrganizationsIdArray as $daughterOrganizationId) {
+                if ($organizationWithUnknownRelationType->id == $daughterOrganizationId) {
+                    $organizationWithDaughterRelationType = $organizationWithUnknownRelationType;
+                    $organizationWithDaughterRelationType['relationship_type'] = 'daughter';
+                    $parentDaughterSisterOrganizationsWithRelationTypes[] = $organizationWithDaughterRelationType;
+                    continue 2; //End the current loop and parent loop iteration
+                }
+            }
+            foreach ($parentOrganizationsIdArray as $parentOrganizationId) {
+                if ($organizationWithUnknownRelationType->id == $parentOrganizationId) {
+                    $organizationWithParentRelationType = $organizationWithUnknownRelationType;
+                    $organizationWithParentRelationType['relationship_type'] = 'parent';
+                    $parentDaughterSisterOrganizationsWithRelationTypes[] = $organizationWithParentRelationType;
+                    continue 2;  //End the current loop and parent loop iteration
+                }
+            }
+            foreach ($sisterOrganizationsIdArray as $sisterOrganizationId) {
+                if ($organizationWithUnknownRelationType->id == $sisterOrganizationId) {
+                    $organizationWithParentRelationType = $organizationWithUnknownRelationType;
+                    $organizationWithParentRelationType['relationship_type'] = 'sister';
+                    $parentDaughterSisterOrganizationsWithRelationTypes[] = $organizationWithParentRelationType;
+                    continue 2;  //End the current loop and parent loop iteration
+                }
+            }
+        }
+
