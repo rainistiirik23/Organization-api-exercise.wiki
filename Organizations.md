@@ -32,7 +32,7 @@ Organizations daughter and parent organizations will be retrieved through the de
         {
         return $this->BelongsToMany(Organization::class, 'organization_relationships', 'daughter_id', 'parent_id',);
         }
-        public function daughters(): BelongsToMany
+    public function daughters(): BelongsToMany
         {
         return $this->BelongsToMany(Organization::class, 'oganization_relationships', 'parent_id', 'daughter_id');
         }
@@ -40,34 +40,28 @@ With these methods we'll get the id values of the organizations
 
 Having all the id values will more easily make it easier to order all the organizations by name and limit how many are shown with pagination
 
+# Pagination
 
-     $organizationsWithUnknownRelationTypes = Organization::whereIn('id', $parentDaughterSisterIds)->select('id', 'name')->orderBy('name')->paginate(100)->all();
+Pagination will be done by invoking the method on the collection.
 
-    foreach ($organizationsWithUnknownRelationTypes as $organizationWithUnknownRelationType) {
+    $sortedParentDaughterSisterOrganizationsWithRelationTypes = collect($parentDaughterSisterOrganizationsWithRelationTypes)->sortBy('name')->values()->paginate(100);
+                                    
+However the pagination does not exist for the collection, to get around this we'll make a collection macro with the pagination logic in the AppServiceProvider
 
-            foreach ($daughterOrganizationsIdArray as $daughterOrganizationId) {
-                if ($organizationWithUnknownRelationType->id == $daughterOrganizationId) {
-                    $organizationWithDaughterRelationType = $organizationWithUnknownRelationType;
-                    $organizationWithDaughterRelationType['relationship_type'] = 'daughter';
-                    $parentDaughterSisterOrganizationsWithRelationTypes[] = $organizationWithDaughterRelationType;
-                    continue 2; //End the current loop and parent loop iteration
-                }
-            }
-            foreach ($parentOrganizationsIdArray as $parentOrganizationId) {
-                if ($organizationWithUnknownRelationType->id == $parentOrganizationId) {
-                    $organizationWithParentRelationType = $organizationWithUnknownRelationType;
-                    $organizationWithParentRelationType['relationship_type'] = 'parent';
-                    $parentDaughterSisterOrganizationsWithRelationTypes[] = $organizationWithParentRelationType;
-                    continue 2;  //End the current loop and parent loop iteration
-                }
-            }
-            foreach ($sisterOrganizationsIdArray as $sisterOrganizationId) {
-                if ($organizationWithUnknownRelationType->id == $sisterOrganizationId) {
-                    $organizationWithParentRelationType = $organizationWithUnknownRelationType;
-                    $organizationWithParentRelationType['relationship_type'] = 'sister';
-                    $parentDaughterSisterOrganizationsWithRelationTypes[] = $organizationWithParentRelationType;
-                    continue 2;  //End the current loop and parent loop iteration
-                }
-            }
-        }
+    public function boot(): void
+    {
+        Collection::macro('paginate', function ($perPage, $total = null, $page = null, $pageName = 'page'): LengthAwarePaginator {
+            $page = $page ?: LengthAwarePaginator::resolveCurrentPage($pageName);
 
+            return new LengthAwarePaginator(
+                $this->forPage($page, $perPage)->values(),
+                $total ?: $this->count(),
+                $perPage,
+                $page,
+                [
+                    'path' => LengthAwarePaginator::resolveCurrentPath(),
+                    'pageName' => $pageName,
+                ]
+            );
+        });
+    }
