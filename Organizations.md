@@ -24,7 +24,7 @@ Another reason why this is in another method is because it needs to call itself.
                 }
             }
 
-# Retrieve organization's related organizations
+# Retrieve related organizations
 
 Organization's daughter and parent organizations will be retrieved through the defined relationships within the organization model.
 
