@@ -10,7 +10,7 @@ To also avoid duplicate entries, parent id and daughter id in combination will b
             $table->foreignIdFor(Organization::class, 'daughter_id')->constrained('organizations', 'id')->onDelete('cascade');
             $table->unique(['parent_id', 'daughter_id']);
 
-# Seeding database with data
+# Seeding the database
 
 
 ## Organizations
