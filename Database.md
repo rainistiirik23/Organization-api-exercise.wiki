@@ -1,6 +1,6 @@
 # Database structure
 
-Since an organization may have multiple parents and multiple daughters, we'll have two tables: a organization table that has all the organizations and a organization relationships table with two columns: a daughter id  and a parent id.This way it will be known which organization is the parent and which is the daughter in the relationship.
+Since an organization may have multiple parents and multiple daughters, we'll have two tables: a organization table that has all the organizations and an organization relationships table with two columns: a daughter id  and a parent id.This way it will be known which organization is the parent and which is the daughter in the relationship.
 
 <img width="537" height="217" alt="Screenshot 2025-10-15 115119" src="https://github.com/user-attachments/assets/21b18524-2973-4466-99fc-c5dc4b74799c" />
 
